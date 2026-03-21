@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Shipments{% endblock %}
+{% block nav_shipments %}active{% endblock %}
+
+{% block content %}
+<div class="container">
+
+  <div class="d-flex justify-content-between align-items-center section-header mb-4">
+    <h3 class="mb-0"><i class="bi bi-box-seam me-2 text-primary"></i>Shipment Marketplace</h3>
+    {% if user.is_authenticated %}
+    <a href="{% url 'marketplace:shipment_create' %}" class="btn btn-primary">
+      <i class="bi bi-plus-circle me-1"></i>Post Shipment
+    </a>
+    {% endif %}
+  </div>
+
+  <!-- Filters -->
+  <div class="card border-0 shadow-sm rounded-4 mb-4">
+    <div class="card-body">
+      <form method="get" class="row g-2 align-items-end">
+        <div class="col-12 col-md-3">{{ filter_form.status.label_tag }}{{ filter_form.status }}</div>
+        <div class="col-12 col-md-3">{{ filter_form.cargo_type.label_tag }}{{ filter_form.cargo_type }}</div>
+        <div class="col-12 col-md-2">{{ filter_form.pickup_city.label_tag }}{{ filter_form.pickup_city }}</div>
+        <div class="col-12 col-md-2">{{ filter_form.delivery_city.label_tag }}{{ filter_form.delivery_city }}</div>
+        <div class="col-12 col-md-2 d-flex gap-2">
+          <button type="submit" class="btn btn-primary w-100">
+            <i class="bi bi-funnel me-1"></i>Filter
+          </button>
+          <a href="{% url 'marketplace:shipment_list' %}" class="btn btn-outline-secondary w-100">
+            <i class="bi bi-x"></i>
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div class="row g-3">
+    {% for s in shipments %}
+    <div class="col-md-6 col-lg-4">
+      <div class="card shipment-card h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between mb-2">
+            <span class="badge bg-secondary text-white">{{ s.get_cargo_type_display }}</span>
+            <span class="badge badge-{{ s.status }}">{{ s.get_status_display }}</span>
+          </div>
+          <h5 class="card-title">{{ s.title }}</h5>
+          <div class="d-flex align-items-center gap-2 mb-2 text-muted">
+            <i class="bi bi-geo-alt-fill text-primary"></i>
+            <span>{{ s.pickup_city }}</span>
+            <i class="bi bi-arrow-right route-arrow"></i>
+            <i class="bi bi-geo text-secondary"></i>
+            <span>{{ s.delivery_city }}</span>
+          </div>
+          <ul class="list-unstyled small text-muted mb-2">
+            <li><i class="bi bi-box me-1"></i>{{ s.weight_kg }} kg{% if s.volume_m3 %} / {{ s.volume_m3 }} m³{% endif %}</li>
+            <li><i class="bi bi-calendar-event me-1"></i>Pick-up: {{ s.pickup_date }}</li>
+            <li><i class="bi bi-calendar-check me-1"></i>Deadline: {{ s.delivery_deadline }}</li>
+          </ul>
+          {% if s.budget %}
+          <div class="fw-semibold text-success"><i class="bi bi-cash me-1"></i>Budget: ${{ s.budget }}</div>
+          {% endif %}
+          {% if s.quotes.count %}
+          <small class="text-muted"><i class="bi bi-file-earmark-text me-1"></i>{{ s.quotes.count }} quote{{ s.quotes.count|pluralize }}</small>
+          {% endif %}
+        </div>
+        <div class="card-footer bg-white border-0 pb-3 pt-0">
+          <a href="{{ s.get_absolute_url }}" class="btn btn-primary btn-sm w-100">
+            <i class="bi bi-eye me-1"></i>View Details
+          </a>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+      <div class="text-center py-5 text-muted">
+        <i class="bi bi-inbox fs-1 d-block mb-3"></i>
+        <h5>No shipments found</h5>
+        <p>Try adjusting your filters or <a href="{% url 'marketplace:shipment_create' %}">post the first one</a>.</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{% if editing %}Edit{% else %}Become a Carrier{% endif %}{% endblock %}
+{% block nav_carriers %}active{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width:600px;">
+  <div class="card border-0 shadow-sm rounded-4">
+    <div class="card-header bg-primary text-white rounded-top-4 py-3">
+      <h4 class="mb-0">
+        <i class="bi bi-truck me-2"></i>
+        {% if editing %}Edit Carrier Profile{% else %}Register as a Carrier{% endif %}
+      </h4>
+    </div>
+    <div class="card-body p-4">
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+        {% endif %}
+        {% for field in form %}
+        <div class="mb-3">
+          <label class="form-label">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+          {{ field }}
+          {% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}
+          {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+        </div>
+        {% endfor %}
+        <div class="d-flex gap-2 justify-content-end">
+          {% if editing %}
+          <a href="{{ carrier.get_absolute_url }}" class="btn btn-outline-secondary">Cancel</a>
+          {% else %}
+          <a href="{% url 'marketplace:dashboard' %}" class="btn btn-outline-secondary">Cancel</a>
+          {% endif %}
+          <button type="submit" class="btn btn-primary">
+            <i class="bi bi-save me-1"></i>{% if editing %}Save Changes{% else %}Register{% endif %}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

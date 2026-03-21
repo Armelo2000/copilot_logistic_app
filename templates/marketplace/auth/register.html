@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Create Account{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="auth-card card" style="max-width:520px;">
+    <div class="card-header bg-primary text-white rounded-top-4 py-4 text-center">
+      <i class="bi bi-truck-flatbed fs-1 d-block mb-1"></i>
+      <h3 class="mb-0">Join LogiMarket</h3>
+      <small class="opacity-75">Create your free account</small>
+    </div>
+    <div class="card-body p-4">
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+        {% endif %}
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <label class="form-label">First Name</label>
+            <input type="text" name="first_name" class="form-control"
+                   value="{{ form.first_name.value|default:'' }}" required>
+            {% if form.first_name.errors %}<div class="text-danger small">{{ form.first_name.errors }}</div>{% endif %}
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label">Last Name</label>
+            <input type="text" name="last_name" class="form-control"
+                   value="{{ form.last_name.value|default:'' }}" required>
+            {% if form.last_name.errors %}<div class="text-danger small">{{ form.last_name.errors }}</div>{% endif %}
+          </div>
+          <div class="col-12">
+            <label class="form-label">Username</label>
+            <input type="text" name="username" class="form-control" autofocus
+                   value="{{ form.username.value|default:'' }}" required>
+            {% if form.username.errors %}<div class="text-danger small">{{ form.username.errors }}</div>{% endif %}
+          </div>
+          <div class="col-12">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control"
+                   value="{{ form.email.value|default:'' }}" required>
+            {% if form.email.errors %}<div class="text-danger small">{{ form.email.errors }}</div>{% endif %}
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label">Password</label>
+            <input type="password" name="password1" class="form-control" required>
+            {% if form.password1.errors %}<div class="text-danger small">{{ form.password1.errors }}</div>{% endif %}
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label">Confirm Password</label>
+            <input type="password" name="password2" class="form-control" required>
+            {% if form.password2.errors %}<div class="text-danger small">{{ form.password2.errors }}</div>{% endif %}
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary w-100 btn-lg mt-4">
+          <i class="bi bi-person-plus me-2"></i>Create Account
+        </button>
+      </form>
+    </div>
+    <div class="card-footer bg-light text-center py-3 rounded-bottom-4">
+      Already have an account? <a href="{% url 'marketplace:login' %}">Login here</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
