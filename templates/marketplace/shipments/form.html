@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}{% if action == 'Edit' %}Edit Shipment{% else %}Post a Shipment{% endif %}{% endblock %}
+{% block nav_shipments %}active{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width:720px;">
+
+  <nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{% url 'marketplace:shipment_list' %}">Shipments</a></li>
+      {% if action == 'Edit' %}
+      <li class="breadcrumb-item"><a href="{{ shipment.get_absolute_url }}">{{ shipment.title }}</a></li>
+      {% endif %}
+      <li class="breadcrumb-item active">{{ action }}</li>
+    </ol>
+  </nav>
+
+  <div class="card border-0 shadow-sm rounded-4">
+    <div class="card-header bg-primary text-white rounded-top-4 py-3">
+      <h4 class="mb-0">
+        <i class="bi bi-{% if action == 'Edit' %}pencil{% else %}plus-circle{% endif %} me-2"></i>
+        {{ action }} Shipment Request
+      </h4>
+    </div>
+    <div class="card-body p-4">
+      <form method="post" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <h6 class="section-header">Cargo Information</h6>
+        <div class="row g-3 mb-4">
+          <div class="col-12">
+            <label class="form-label">Title *</label>
+            {{ form.title }}
+            {% if form.title.errors %}<div class="text-danger small">{{ form.title.errors }}</div>{% endif %}
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label">Cargo Type *</label>
+            {{ form.cargo_type }}
+            {% if form.cargo_type.errors %}<div class="text-danger small">{{ form.cargo_type.errors }}</div>{% endif %}
+          </div>
+          <div class="col-sm-3">
+            <label class="form-label">Weight (kg) *</label>
+            {{ form.weight_kg }}
+            {% if form.weight_kg.errors %}<div class="text-danger small">{{ form.weight_kg.errors }}</div>{% endif %}
+          </div>
+          <div class="col-sm-3">
+            <label class="form-label">Volume (m³)</label>
+            {{ form.volume_m3 }}
+          </div>
+          <div class="col-12">
+            <label class="form-label">Description</label>
+            {{ form.description }}
+          </div>
+        </div>
+
+        <h6 class="section-header">Pickup Details</h6>
+        <div class="row g-3 mb-4">
+          <div class="col-sm-8">
+            <label class="form-label">Pickup Address *</label>
+            {{ form.pickup_address }}
+            {% if form.pickup_address.errors %}<div class="text-danger small">{{ form.pickup_address.errors }}</div>{% endif %}
+          </div>
+          <div class="col-sm-4">
+            <label class="form-label">Pickup City *</label>
+            {{ form.pickup_city }}
+            {% if form.pickup_city.errors %}<div class="text-danger small">{{ form.pickup_city.errors }}</div>{% endif %}
+          </div>
+          <div class="col-sm-4">
+            <label class="form-label">Pickup Date *</label>
+            {{ form.pickup_date }}
+            {% if form.pickup_date.errors %}<div class="text-danger small">{{ form.pickup_date.errors }}</div>{% endif %}
+          </div>
+        </div>
+
+        <h6 class="section-header">Delivery Details</h6>
+        <div class="row g-3 mb-4">
+          <div class="col-sm-8">
+            <label class="form-label">Delivery Address *</label>
+            {{ form.delivery_address }}
+            {% if form.delivery_address.errors %}<div class="text-danger small">{{ form.delivery_address.errors }}</div>{% endif %}
+          </div>
+          <div class="col-sm-4">
+            <label class="form-label">Delivery City *</label>
+            {{ form.delivery_city }}
+            {% if form.delivery_city.errors %}<div class="text-danger small">{{ form.delivery_city.errors }}</div>{% endif %}
+          </div>
+          <div class="col-sm-4">
+            <label class="form-label">Delivery Deadline *</label>
+            {{ form.delivery_deadline }}
+            {% if form.delivery_deadline.errors %}<div class="text-danger small">{{ form.delivery_deadline.errors }}</div>{% endif %}
+          </div>
+          <div class="col-sm-4">
+            <label class="form-label">Your Budget ($)</label>
+            {{ form.budget }}
+          </div>
+        </div>
+
+        <div class="d-flex gap-2 justify-content-end">
+          {% if action == 'Edit' %}
+          <a href="{{ shipment.get_absolute_url }}" class="btn btn-outline-secondary">Cancel</a>
+          {% else %}
+          <a href="{% url 'marketplace:shipment_list' %}" class="btn btn-outline-secondary">Cancel</a>
+          {% endif %}
+          <button type="submit" class="btn btn-primary">
+            <i class="bi bi-save me-1"></i>{{ action }} Shipment
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
