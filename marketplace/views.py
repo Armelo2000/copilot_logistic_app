@@ -339,3 +339,12 @@ def carrier_edit(request):
     return render(request, 'marketplace/carriers/register.html', {
         'form': form, 'editing': True, 'carrier': carrier
     })
+
+
+# ────────────────────────────────────────────────
+# T-FRET landing page
+# ────────────────────────────────────────────────
+
+def tonfret_landing(request):
+    """Public landing page for the T-FRET logistics brand."""
+    return render(request, 'marketplace/tonfret_landing.html')

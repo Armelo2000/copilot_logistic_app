@@ -31,4 +31,7 @@ urlpatterns = [
     path('carriers/register/', views.carrier_register, name='carrier_register'),
     path('carriers/edit/', views.carrier_edit, name='carrier_edit'),
     path('carriers/<int:pk>/', views.carrier_detail, name='carrier_detail'),
+
+    # T-FRET landing page
+    path('tonfret/', views.tonfret_landing, name='tonfret_landing'),
 ]

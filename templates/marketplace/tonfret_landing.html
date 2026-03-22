@@ -1,0 +1,116 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T-FRET – Ton transport, ta liberté</title>
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- T-FRET custom CSS -->
+  <link rel="stylesheet" href="{% static 'css/tonfret.css' %}">
+</head>
+<body class="tonfret-body">
+
+  <!-- ============================================================
+       HEADER / NAVBAR
+       ============================================================ -->
+  <header class="tf-header">
+
+    <!-- Logo -->
+    <a href="{% url 'marketplace:tonfret_landing' %}" class="tf-logo">
+      <span class="tf-logo-name">T<span class="tf-logo-dash">-</span>FRET</span>
+      <span class="tf-logo-tagline">Ton transport, ta liberté</span>
+    </a>
+
+    <!-- Navigation pill buttons -->
+    <nav class="tf-nav" aria-label="Main navigation">
+      <a href="{% url 'marketplace:tonfret_landing' %}" class="tf-nav-btn active">HOME</a>
+      <a href="#services" class="tf-nav-btn">SERVICES</a>
+      <a href="{% url 'marketplace:login' %}" class="tf-nav-btn">ACCOUNT</a>
+    </nav>
+
+    <!-- Contact info + avatar -->
+    <div class="tf-header-right">
+      <div class="tf-contact">
+        <div class="tf-contact-email">
+          <i class="bi bi-envelope-fill"></i>
+          <span>contact@tonfret.com</span>
+        </div>
+        <span class="tf-phone">+237 0190 555 444</span>
+      </div>
+      <div class="tf-avatar" title="Mon compte">
+        <i class="bi bi-person-fill"></i>
+      </div>
+    </div>
+
+  </header>
+
+  <!-- ============================================================
+       WAVE SVG DIVIDER  (header → body)
+       ============================================================ -->
+  <div class="tf-wave-divider" aria-hidden="true">
+    <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,0 C240,60 480,0 720,30 C960,60 1200,10 1440,40 L1440,0 Z"
+            fill="#3a3a3a"/>
+    </svg>
+  </div>
+
+  <!-- ============================================================
+       HERO / MAIN CONTENT
+       ============================================================ -->
+  <section class="tf-hero" id="services">
+
+    <!-- Left column: truck image + overlapping circle -->
+    <div class="tf-hero-left">
+      <!-- Rectangular framed truck image -->
+      <div class="tf-truck-frame">
+        <img
+          src="https://placehold.co/240x160/7a9e6e/ffffff?text=White+Cargo+Truck"
+          alt="White cargo truck on highway"
+        />
+      </div>
+      <!-- Overlapping circular person/laptop image -->
+      <div class="tf-circle-overlay">
+        <img
+          src="https://placehold.co/160x160/d4c4a8/5c3d0f?text=LOGISTIC"
+          alt="Logistics operations – distribution, cargo, manufacturing"
+        />
+      </div>
+    </div>
+
+    <!-- Center column: QR code -->
+    <div class="tf-hero-center">
+      <div class="tf-qr-wrapper">
+        <img
+          src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://www.tonfret.com&color=3a3a3a&bgcolor=ffffff"
+          alt="QR code – scan to visit www.tonfret.com"
+        />
+      </div>
+      <span class="tf-qr-label">Scannez pour plus d'infos</span>
+    </div>
+
+    <!-- Right column: stacked shipping boxes -->
+    <div class="tf-hero-right">
+      <img
+        class="tf-boxes-img"
+        src="https://placehold.co/220x260/c8a96e/ffffff?text=📦+Shipping+Boxes"
+        alt="Stacked cardboard shipping boxes with upward arrows"
+      />
+    </div>
+
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="tf-footer">
+    <i class="bi bi-globe2 tf-footer-globe" aria-hidden="true"></i>
+    <a href="https://www.tonfret.com" class="tf-footer-url" target="_blank" rel="noopener noreferrer">
+      www.tonfret.com
+    </a>
+  </footer>
+
+</body>
+</html>
